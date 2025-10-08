@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>L'Épreuve des 7 — Questionnaire Triathlon (30 questions)</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#6ee7b7;--muted:#98a8b3}
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{margin:0;background:linear-gradient(180deg,#071025 0%, #0f1724 70%);color:#e6eef6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .container{width:100%;max-width:980px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:12px;padding:20px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    h1{margin:0 0 6px;font-size:22px}
+    p.lead{margin:0 0 12px;color:var(--muted)}
+    form .row{display:flex;gap:12px;margin-bottom:10px}
+    label{font-size:13px;color:var(--muted)}
+    input,button,select,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:8px;color:inherit}
+    input:focus,button:focus{outline:2px solid rgba(110,231,183,0.14);border-color:var(--accent)}
+    .actions{display:flex;gap:10px;align-items:center}
+    .hint{font-size:13px;color:var(--muted);margin-top:8px}
+    .stage{margin-top:18px;padding:14px;border-radius:10px;background:rgba(255,255,255,0.02)}
+    .hidden{display:none}
+    .progress-wrap{background:rgba(255,255,255,0.03);border-radius:999px;padding:6px}
+    .progress{height:18px;border-radius:999px;background:linear-gradient(90deg, rgba(110,231,183,0.18), rgba(110,231,183,0.06));width:0%;transition:width 0.4s}
+    .logs{background:#041225;padding:12px;border-radius:8px;height:180px;overflow:auto;font-family:monospace;font-size:13px;color:#9fcbd9}
+    .center{display:flex;align-items:center;justify-content:center}
+    .btn{background:linear-gradient(90deg,var(--accent),#34d399);border:none;padding:10px 14px;border-radius:10px;color:#012;cursor:pointer;font-weight:600}
+    .puzzle-img{width:100%;height:220px;background:linear-gradient(135deg,#06243a,#07364e);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+    .moving-btn{position:relative}
+    .confetti{pointer-events:none;position:fixed;left:0;top:0;width:100%;height:100%;z-index:9999}
+    footer{margin-top:12px;color:var(--muted);font-size:13px}
+    @media (max-width:600px){.row{flex-direction:column}}
+    ol{padding-left:18px}
+    li{margin-bottom:10px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>L'Épreuve des 7 — Questionnaire technique (30 questions)</h1>
+      <p class="lead">Ce questionnaire comprend 30 questions pointues basées sur les informations publiques du Triathlon Audencia La Baule. Réponses courtes attendues — indiquez chiffres/phrases précises lorsque demandé. Temps conseillé : 25–35 min.</p>
+
+      <!-- REGISTRATION -->
+      <div id="register" class="stage">
+        <form id="regForm">
+          <div class="row">
+            <div style="flex:1">
+              <label for="name">Prénom & Nom</label>
+              <input id="name" name="name" required placeholder="Ex : Marie Dupont" />
+            </div>
+            <div style="width:240px">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="ex@domaine.com" />
+            </div>
+          </div>
+          <div class="actions">
+            <button id="startBtn" class="btn" type="submit">Commencer le questionnaire</button>
+            <div class="hint">Les réponses seront stockées localement et (optionnel) envoyées à un webhook si configuré.</div>
+          </div>
+        </form>
+      </div>
+
+      <!-- FORM -->
+      <div id="flow" class="hidden">
+        <div id="triQ" class="stage">
+          <h3>Questionnaire (30)</h3>
+          <p class="hint">Certaines questions demandent une valeur exacte telle qu’affichée sur le site officiel — précision requise.</p>
+          <form id="triForm">
+            <ol>
+              <li><label>1) Date exacte (jour, mois, année) de l’édition mentionnée en page d’accueil de l’édition 37.</label><input name="q1" required placeholder="ex: 28 septembre 2024" /></li>
+              <li><label>2) Combien de courses (races) sont indiquées pour l’édition (nombre exact) ?</label><input name="q2" required placeholder="ex: 11" /></li>
+              <li><label>3) Nombre exact de participants annoncé pour l’édition 2024.</label><input name="q3" required placeholder="ex: 7250" /></li>
+              <li><label>4) Nombre exact de spectateurs affiché sur la page.</label><input name="q4" required placeholder="ex: 50 000" /></li>
+              <li><label>5) Date d’ouverture des inscriptions 2024 telle qu’indiquée (jour, mois, année).</label><input name="q5" required placeholder="ex: 12 février 2024" /></li>
+              <li><label>6) Citez le nom complet du directeur de l’événement tel qu’annoncé sur la page « Who are we ? ».</label><input name="q6" required placeholder="ex: Hervé Delaunay" /></li>
+              <li><label>7) Combien d’étudiants composent l’équipe organisatrice (nombre exact) ?</label><input name="q7" required placeholder="ex: 25" /></li>
+              <li><label>8) Depuis quelle année le directeur actuel conduit-il l’équipe étudiante (année exacte indiquée) ?</label><input name="q8" required placeholder="ex: 2014" /></li>
+              <li><label>9) Quel label développement durable le triathlon affiche-t-il (nom exact du label) et depuis combien d’années ?</label><input name="q9" required placeholder="ex: 'développement durable, le sport s’engage®' — 11 ans" /></li>
+              <li><label>10) Donnez l’intitulé complet et l’objectif du projet « Trimmersion » tel que présenté sur le site (phrase courte).</label><input name="q10" required placeholder="ex: sensibiliser aux parasports" /></li>
+
+              <li><label>11) Pour la Course M : quel est le 1er cut (temps et heure indiqués) et que doivent faire les participants disqualifiés ?</label><input name="q11" required placeholder="ex: sortie natation <50' i.e. 15:20 — rendre dossard & puce" /></li>
+              <li><label>12) Pour la Course M : quel est le 2ᵉ cut (temps et heure indiqués) et conséquence en cas de dépassement ?</label><input name="q12" required placeholder="ex: off bike <= 2h40 i.e. 17:10 — disq. & rendre dossard" /></li>
+              <li><label>13) Pour le Tri-Relais M : indiquez les trois cuts (1er, 2ᵉ, 3ᵉ) avec les heures associées telles qu’énoncées.</label><input name="q13" required placeholder="ex: 15:30 / 17:20 / 17:55 (3h15)" /></li>
+              <li><label>14) Pour la S race : durée maximale totale et temps max de natation (en minutes) ?</label><input name="q14" required placeholder="ex: 2h20 total — natation max 30 min" /></li>
+              <li><label>15) Pour la S-Light : durée maximale totale et temps max de natation (en minutes) ?</label><input name="q15" required placeholder="ex: 1h20 total — natation max 15 min" /></li>
+
+              <li><label>16) Citez précisément la phrase qui indique que les combinaisons/tenues ne peuvent plus être commandées en ligne mais seront disponibles sur place.</label><input name="q16" required placeholder="ex: Attention ! Suits can no longer be ordered..." /></li>
+              <li><label>17) Donnez **trois** partenaires/institutions listés sur la page « Partners » (noms exacts tels qu’affichés).</label><input name="q17" required placeholder="ex: Veolia, SNCF, MAIF" /></li>
+              <li><label>18) Quel prestataire est mentionné pour le développement des tenues aux couleurs de l’événement (nom exact) ?</label><input name="q18" required placeholder="ex: MAKO" /></li>
+              <li><label>19) Indiquez au moins **deux** médias ou organes de presse listés sur la page partenaires/mentions.</label><input name="q19" required placeholder="ex: Ouest-France, France 3" /></li>
+              <li><label>20) Quelle est la date (jour et mois) associée au Sprint triathlon mentionnée sur sa page (ex: 24th SEPTEMBER 2023) — répondez au format affiché ?</label><input name="q20" required placeholder="ex: 24th SEPTEMBER 2023" /></li>
+
+              <li><label>21) Pour l’Olympic triathlon, quelles sont les distances exactes natation / vélo / course (en mètres / km) telles qu’indiquées ?</label><input name="q21" required placeholder="ex: 1500m / 40km / 10km" /></li>
+              <li><label>22) Pour l’Elite mixed relay, donnez les distances exactes par relais (natation / vélo / run) telles qu’affichées.</label><input name="q22" required placeholder="ex: 300m / 7km / 2km" /></li>
+              <li><label>23) Quels sont les prix d’inscription (plage ou valeurs) affichés pour l’Olympic triathlon pour non-licenciés selon les différents paliers (listez les prix visibles) ?</label><input name="q23" required placeholder="ex: 80€ / 85€ / 90€ (+ competition pass 20€)" /></li>
+              <li><label>24) Où (quel emplacement / bâtiment) se situe le secrétariat et le retrait des dossards cette année, selon les informations utiles ?</label><input name="q24" required placeholder="ex: EPONA rooms (François André Stadium)" /></li>
+              <li><label>25) Quelle société ou signalétique est listée parmi les partenaires techniques (prestataire panneaux / signalétique) ?</label><input name="q25" required placeholder="ex: (répondez avec le nom exact tel qu'affiché)" /></li>
+
+              <li><label>26) Donnez **trois** chiffres clés affichés sur la page d’accueil (spectateurs, bénévoles, participants, etc.) et associez-les correctement.</label><input name="q26" required placeholder="ex: 50 000 spectateurs / 7 250 participants / 500 volunteers" /></li>
+              <li><label>27) Quelle formulation exacte est utilisée pour présenter l’objectif principal de l’association organisatrice (ex: phrase courte 'Headed by...') ?</label><input name="q27" required placeholder="ex: Headed by Hervé Delaunay, we are an association of 25 Audencia students..." /></li>
+              <li><label>28) Cite l’intitulé exact de la section où figurent les partenaires institutionnels locaux (ex: 'La Baule-Escoublac' ou autre).</label><input name="q28" required placeholder="ex: La Baule-Escoublac" /></li>
+              <li><label>29) Quel est le nombre maximum d’équipes autorisées pour l’Elite mixed relay tel qu’affiché (nombre exact) et quel est le prize money total indiqué ?</label><input name="q29" required placeholder="ex: 25 teams / 20 000€" /></li>
+              <li><label>30) Expliquez en une phrase pourquoi les cuts horaires sont appliqués (réponse précise attendue : sécurité, gestion horaire, etc.).</label><input name="q30" required placeholder="ex: pour garantir sécurité et déroulement dans les temps" /></li>
+            </ol>
+
+            <div style="margin-top:12px" class="center">
+              <button class="btn" type="submit">Envoyer mes réponses</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- WAIT ROOM simplified for flow -->
+        <div id="waitRoom" class="stage hidden">
+          <h3>Salle d'attente — Analyse</h3>
+          <div class="progress-wrap" style="margin-bottom:10px"><div id="progress" class="progress"></div></div>
+          <div class="logs" id="logs"></div>
+        </div>
+
+        <!-- REVEAL -->
+        <div id="reveal" class="stage hidden center" style="flex-direction:column">
+          <h2 id="revealTitle">Résultat</h2>
+          <p id="revealText" class="lead" style="max-width:760px;text-align:center"></p>
+          <div style="margin-top:12px"><button id="infoBtn" class="btn">Voir les infos du second tour</button></div>
+        </div>
+
+      </div>
+
+      <footer>
+        <div>Made with ❤️ — Ce questionnaire est basé sur les informations publiques du site Triathlon Audencia La Baule.</div>
+      </footer>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" class="confetti hidden"></canvas>
+
+  <script>
+    const CONFIG = { SELECTED:true, WAIT_TIME:400, WEBHOOK_URL:'' };
+    const $ = id=>document.getElementById(id);
+    const logsEl = $('logs');
+    function log(msg){ const t=new Date(); const ts='['+String(t.getMinutes()).padStart(2,'0')+':'+String(t.getSeconds()).padStart(2,'0')+'] '; if(logsEl) { logsEl.innerText += ts+msg+'
+'; logsEl.scrollTop = logsEl.scrollHeight; } }
+
+    document.getElementById('regForm').addEventListener('submit', e=>{ e.preventDefault(); const name=$('name').value.trim(), email=$('email').value.trim(); if(!name||!email)return alert('Remplis nom et email'); localStorage.setItem('epreuve_user',JSON.stringify({name,email})); $('register').classList.add('hidden'); $('flow').classList.remove('hidden'); });
+
+    document.getElementById('triForm').addEventListener('submit', e=>{
+      e.preventDefault(); const data=new FormData(e.target); const answers={}; for(const [k,v] of data.entries()) answers[k]=v; if(CONFIG.WEBHOOK_URL){ fetch(CONFIG.WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'tri_questions',payload:answers})}).catch(()=>{}); }
+      // show wait room
+      $('triQ').classList.add('hidden'); $('waitRoom').classList.remove('hidden'); simulateWait(answers);
+    });
+
+    function simulateWait(answers){
+      const total = CONFIG.WAIT_TIME; let elapsed=0; const progress=$('progress'); const logs = ['Initialisation...','Vérification des réponses...','Cross-check publics...','Analyse heuristique...','Préparation révélation...']; let idx=0; log(logs[idx++]); const interval=setInterval(()=>{ elapsed++; if(elapsed%Math.ceil(total/(logs.length+1))===0 && idx<logs.length) log(logs[idx++]); const pct=Math.min(100,Math.round((elapsed/total)*100)); progress.style.width = pct+'%'; if(elapsed>=total){ clearInterval(interval); reveal(); } },1000);
+    }
+
+    function reveal(){ $('waitRoom').classList.add('hidden'); $('reveal').classList.remove('hidden'); if(CONFIG.SELECTED){ $('revealTitle').innerText='🎉 Félicitations !'; $('revealText').innerText='Tu fais partie des 50 candidat·es retenu·es pour le second tour. Tu recevras un email avec les détails.'; fireConfetti(); } else { $('revealTitle').innerText='Résultat'; $('revealText').innerText='Merci d\'avoir participé. Tu recevras un email avec le verdict.'; } }
+
+    function fireConfetti(){ const canvas=$('confettiCanvas'); canvas.classList.remove('hidden'); canvas.width=window.innerWidth; canvas.height=window.innerHeight; const ctx=canvas.getContext('2d'); const pieces=[]; for(let i=0;i<80;i++) pieces.push({x:Math.random()*canvas.width,y:Math.random()*-canvas.height,width:6+Math.random()*12,height:4+Math.random()*8,vy:2+Math.random()*6,rot:Math.random()*6,color:['#6ee7b7','#34d399','#60a5fa','#fbbf24'][Math.floor(Math.random()*4)]}); let raf; function frame(){ ctx.clearRect(0,0,canvas.width,canvas.height); pieces.forEach(p=>{ p.y+=p.vy; p.x+=Math.sin(p.y/20); ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.color; ctx.fillRect(-p.width/2,-p.height/2,p.width,p.height); ctx.restore(); }); raf=requestAnimationFrame(frame); } frame(); setTimeout(()=>{ cancelAnimationFrame(raf); canvas.classList.add('hidden'); },6000); }
+
+    window.addEventListener('load', ()=>{ const s=localStorage.getItem('epreuve_user'); if(s){ try{ const u=JSON.parse(s); $('name').value=u.name||''; $('email').value=u.email||''; }catch(e){} } });
+  </script>
+</body>
+</html>
